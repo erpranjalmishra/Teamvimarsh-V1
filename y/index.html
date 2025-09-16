@@ -1,89 +1,460 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Firebase Hosting</title>
-
-    <!-- update the version number as needed -->
-    <script defer src="/__/firebase/12.2.1/firebase-app-compat.js"></script>
-    <!-- include only the Firebase features as you need -->
-    <script defer src="/__/firebase/12.2.1/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/12.2.1/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/12.2.1/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/12.2.1/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/12.2.1/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/12.2.1/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/12.2.1/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/12.2.1/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/12.2.1/firebase-performance-compat.js"></script>
-    <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
-
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team V - Our Team Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        #bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: #000; /* Pure black background */
+        }
+        /* Scroll Animation Styles */
+        .animated-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animated-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease;
+        }
     </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
+</head>
+<body class="bg-black text-white smooth-scroll">
+
+    <canvas id="bg-animation"></canvas>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="bg-black/50 backdrop-blur-sm text-white relative min-h-screen flex items-center">
+            <div class="container mx-auto px-6 py-24 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4 animate-fade-in-down">Welcome to Team V</h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto animate-fade-in-up">Driving innovation and excellence, together. We are a collective of passionate individuals committed to achieving remarkable results.</p>
+                <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+                    <a href="#projects" class="inline-block bg-transparent border border-white text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-white hover:text-black transition-colors duration-300">Projects</a>
+                    
+                    <!-- Current Project Dropdown -->
+                    <div class="relative">
+                        <button id="currentProjectBtn" class="inline-flex items-center bg-transparent border border-green-400 text-green-400 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-green-400 hover:text-black transition-colors duration-300 shadow-[0_0_15px_rgba(52,211,153,0.8)]">
+                            <span>Current Project</span>
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div id="currentProjectDropdown" class="absolute hidden bg-gray-900 border border-green-400 rounded-lg mt-2 w-full z-10 shadow-[0_0_15px_rgba(52,211,153,0.8)]">
+                            <a href="#" class="block px-4 py-2 text-green-400 hover:bg-green-400 hover:text-black rounded-t-lg transition-colors duration-200">View Live</a>
+                            <a href="#" class="block px-4 py-2 text-green-400 hover:bg-green-400 hover:text-black rounded-b-lg transition-colors duration-200">Code</a>
+                        </div>
+                    </div>
+
+                    <a href="#team" class="inline-block bg-transparent border border-white text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-white hover:text-black transition-colors duration-300">Meet the Team</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-block bg-transparent border border-white text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-white hover:text-black transition-colors duration-300">GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 bg-black/50 backdrop-blur-sm relative">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 animated-card">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Our Projects</h2>
+                    <p class="text-gray-400 mt-2">A glimpse into our innovative work.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-left transform hover:scale-105 transition duration-300 animated-card">
+                        <h3 class="text-xl font-semibold text-white mb-2">Project Alpha</h3>
+                        <p class="text-gray-400 mb-4">A groundbreaking initiative in machine learning and data analysis.</p>
+                        <a href="#!" class="text-white font-semibold hover:underline learn-more-btn" data-project-id="alpha">Learn More &rarr;</a>
+                    </div>
+                    <!-- Project Card 2 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-left transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 0.15s;">
+                        <h3 class="text-xl font-semibold text-white mb-2">Project Beta</h3>
+                        <p class="text-gray-400 mb-4">Developing next-generation user interfaces with a focus on accessibility.</p>
+                        <a href="#!" class="text-white font-semibold hover:underline learn-more-btn" data-project-id="beta">Learn More &rarr;</a>
+                    </div>
+                    <!-- Project Card 3 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-left transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 0.3s;">
+                        <h3 class="text-xl font-semibold text-white mb-2">Project Gamma</h3>
+                        <p class="text-gray-400 mb-4">An open-source framework for decentralized applications.</p>
+                        <a href="#!" class="text-white font-semibold hover:underline learn-more-btn" data-project-id="gamma">Learn More &rarr;</a>
+                    </div>
+                    <!-- Project Card 4 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-left transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 0.45s;">
+                        <h3 class="text-xl font-semibold text-white mb-2">Project Delta</h3>
+                        <p class="text-gray-400 mb-4">Cloud-native solutions for scalable and resilient infrastructure.</p>
+                        <a href="#!" class="text-white font-semibold hover:underline learn-more-btn" data-project-id="delta">Learn More &rarr;</a>
+                    </div>
+                    <!-- Project Card 5 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-left transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 0.6s;">
+                        <h3 class="text-xl font-semibold text-white mb-2">Project Epsilon</h3>
+                        <p class="text-gray-400 mb-4">Exploring the frontiers of quantum computing and cryptography.</p>
+                        <a href="#!" class="text-white font-semibold hover:underline learn-more-btn" data-project-id="epsilon">Learn More &rarr;</a>
+                    </div>
+                    <!-- Project Card 6 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-left transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 0.75s;">
+                        <h3 class="text-xl font-semibold text-white mb-2">Project Zeta</h3>
+                        <p class="text-gray-400 mb-4">AI-powered tools for enhancing creative and artistic workflows.</p>
+                        <a href="#!" class="text-white font-semibold hover:underline learn-more-btn" data-project-id="zeta">Learn More &rarr;</a>
+                    </div>
+                     <!-- Project Card 7 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-left transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 0.9s;">
+                        <h3 class="text-xl font-semibold text-white mb-2">Project Eta</h3>
+                        <p class="text-gray-400 mb-4">Building sustainable technology solutions for a greener future.</p>
+                        <a href="#!" class="text-white font-semibold hover:underline learn-more-btn" data-project-id="eta">Learn More &rarr;</a>
+                    </div>
+                     <!-- Project Card 8 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-left transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 1.05s;">
+                        <h3 class="text-xl font-semibold text-white mb-2">Project Theta</h3>
+                        <p class="text-gray-400 mb-4">A collaborative platform for real-time data visualization.</p>
+                        <a href="#!" class="text-white font-semibold hover:underline learn-more-btn" data-project-id="theta">Learn More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="py-20 bg-black/50 backdrop-blur-sm relative">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 animated-card">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">The Core Team</h2>
+                    <p class="text-gray-400 mt-2">The architects of our innovation.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Team Member 1 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300 animated-card">
+                        <img src="https://placehold.co/200x200/000000/FFFFFF?text=V" alt="Team Member 1" class="w-32 h-32 rounded-full mx-auto mb-4 border-2 border-gray-700">
+                        <h3 class="text-xl font-semibold text-white">Pranjal Mishra</h3>
+                        <p class="text-gray-400">Team Lead / Visionary</p>
+                        <div class="mt-4 flex justify-center gap-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">[GitHub]</a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">[LinkedIn]</a>
+                        </div>
+                    </div>
+                    <!-- Team Member 2 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 0.15s;">
+                        <img src="https://placehold.co/200x200/000000/FFFFFF?text=V" alt="Team Member 2" class="w-32 h-32 rounded-full mx-auto mb-4 border-2 border-gray-700">
+                        <h3 class="text-xl font-semibold text-white">Jane Doe</h3>
+                        <p class="text-gray-400">Lead Engineer</p>
+                         <div class="mt-4 flex justify-center gap-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">[GitHub]</a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">[LinkedIn]</a>
+                        </div>
+                    </div>
+                    <!-- Team Member 3 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 0.3s;">
+                        <img src="https://placehold.co/200x200/000000/FFFFFF?text=V" alt="Team Member 3" class="w-32 h-32 rounded-full mx-auto mb-4 border-2 border-gray-700">
+                        <h3 class="text-xl font-semibold text-white">John Smith</h3>
+                        <p class="text-gray-400">UX Architect</p>
+                         <div class="mt-4 flex justify-center gap-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">[GitHub]</a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">[LinkedIn]</a>
+                        </div>
+                    </div>
+                    <!-- Team Member 4 -->
+                    <div class="bg-gray-900 rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300 animated-card" style="transition-delay: 0.45s;">
+                        <img src="https://placehold.co/200x200/000000/FFFFFF?text=V" alt="Team Member 4" class="w-32 h-32 rounded-full mx-auto mb-4 border-2 border-gray-700">
+                        <h3 class="text-xl font-semibold text-white">Emily White</h3>
+                        <p class="text-gray-400">Project Manager</p>
+                         <div class="mt-4 flex justify-center gap-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">[GitHub]</a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">[LinkedIn]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-black/50 backdrop-blur-sm relative overflow-hidden">
+            <div class="container mx-auto px-6 text-center">
+                <div class="animated-card">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Contact Us</h2>
+                    <p class="text-gray-400 mt-4 max-w-md mx-auto">Feel free to reach out to us directly via email.</p>
+                    <div class="mt-8">
+                         <a href="mailto:v@teamvimarsh.me" class="inline-block bg-transparent border border-white text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-white hover:text-black transition-colors duration-300 text-lg">
+                            v@teamvimarsh.me
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="modal fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm flex justify-center items-center p-4 invisible opacity-0 z-50">
+        <div id="modalContent" class="modal-content bg-gray-900 border border-gray-700 rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto transform scale-95">
+            <div class="sticky top-0 bg-gray-900/80 backdrop-blur-sm p-4 flex justify-between items-center border-b border-gray-700">
+                <h2 id="modalTitle" class="text-2xl font-bold"></h2>
+                <button id="closeModalBtn" class="text-gray-400 hover:text-white text-3xl">&times;</button>
+            </div>
+            <div class="p-8">
+                <p id="modalDescription" class="text-gray-300 mb-6"></p>
+                
+                <h3 class="text-xl font-semibold text-white mb-3">Tech Stack</h3>
+                <div id="modalStack" class="flex flex-wrap gap-2 mb-6">
+                    <!-- Tech stack tags will be inserted here -->
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Status</h3>
+                        <p id="modalStatus" class="text-gray-300"></p>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Repository</h3>
+                        <a id="modalRepo" href="#" target="_blank" rel="noopener noreferrer" class="text-white hover:underline break-all"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
+
 
     <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
 
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
+        // Current Project Dropdown Logic
+        const currentProjectBtn = document.getElementById('currentProjectBtn');
+        const currentProjectDropdown = document.getElementById('currentProjectDropdown');
+
+        currentProjectBtn.addEventListener('click', (event) => {
+            event.stopPropagation(); // Prevent this click from immediately closing the dropdown
+            currentProjectDropdown.classList.toggle('hidden');
+        });
+
+        // Close dropdown if clicked outside
+        window.addEventListener('click', () => {
+            if (!currentProjectDropdown.classList.contains('hidden')) {
+                currentProjectDropdown.classList.add('hidden');
+            }
+        });
+
+        // Project Modal Logic
+        const projectsData = {
+            alpha: {
+                title: 'Project Alpha',
+                description: 'Project Alpha leverages a custom-built neural network architecture to process and analyze petabytes of unstructured data in real-time. The core engine is designed for high-throughput, low-latency inference, enabling predictive modeling on a scale previously thought impossible.',
+                stack: ['Python', 'TensorFlow', 'Kubernetes', 'Apache Kafka', 'PostgreSQL'],
+                status: 'Active Development',
+                repo: 'https://github.com/team-v/alpha'
+            },
+            beta: {
+                title: 'Project Beta',
+                description: 'A comprehensive design system and component library built from the ground up to ensure WCAG 2.1 AA compliance. It provides developers with a robust set of tools for building beautiful and accessible web applications quickly.',
+                stack: ['React', 'TypeScript', 'Storybook', 'Figma', 'Styled-Components'],
+                status: 'Live',
+                repo: 'https://github.com/team-v/beta'
+            },
+            gamma: {
+                title: 'Project Gamma',
+                description: 'This project provides a modular, high-performance framework for building and deploying decentralized applications on the Ethereum blockchain. It includes smart contract templates, a local development environment, and front-end utilities.',
+                stack: ['Solidity', 'Hardhat', 'Ethers.js', 'Next.js', 'IPFS'],
+                status: 'Beta Testing',
+                repo: 'https://github.com/team-v/gamma'
+            },
+            delta: {
+                title: 'Project Delta',
+                description: 'An infrastructure-as-code solution using Terraform and Ansible to automate the deployment and management of complex, multi-cloud environments. It ensures consistency, reduces manual error, and improves deployment velocity.',
+                stack: ['Terraform', 'Ansible', 'AWS', 'Google Cloud', 'Docker'],
+                status: 'Maintenance',
+                repo: 'https://github.com/team-v/delta'
+            },
+            epsilon: {
+                title: 'Project Epsilon',
+                description: 'A research-focused project developing and testing novel post-quantum cryptographic algorithms. The goal is to create a library of quantum-resistant ciphers to secure data against future threats.',
+                stack: ['C++', 'Rust', 'Lattice-based Cryptography', 'Python'],
+                status: 'Research Phase',
+                repo: 'https://github.com/team-v/epsilon'
+            },
+            zeta: {
+                title: 'Project Zeta',
+                description: 'A suite of generative AI tools that integrate directly into popular design software. It assists artists and designers by generating textures, patterns, and concept variations, accelerating the creative process.',
+                stack: ['PyTorch', 'FastAPI', 'Adobe API', 'WGAN-GP'],
+                status: 'Live',
+                repo: 'https://github.com/team-v/zeta'
+            },
+            eta: {
+                title: 'Project Eta',
+                description: 'A platform for monitoring and optimizing energy consumption in commercial buildings using IoT sensors and machine learning. It provides actionable insights to reduce carbon footprint and operational costs.',
+                stack: ['Go', 'InfluxDB', 'Grafana', 'MQTT', 'Raspberry Pi'],
+                status: 'Pilot Program',
+                repo: 'https://github.com/team-v/eta'
+            },
+            theta: {
+                title: 'Project Theta',
+                description: 'A web-based platform using WebSockets and D3.js to render complex datasets in real-time. It allows multiple users to collaborate on data exploration and create dynamic, interactive dashboards.',
+                stack: ['Node.js', 'WebSocket', 'D3.js', 'React', 'Redis'],
+                status: 'Active Development',
+                repo: 'https://github.com/team-v/theta'
+            }
+        };
+
+        const modal = document.getElementById('projectModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const learnMoreBtns = document.querySelectorAll('.learn-more-btn');
+
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalStack = document.getElementById('modalStack');
+        const modalStatus = document.getElementById('modalStatus');
+        const modalRepo = document.getElementById('modalRepo');
+
+        const openModal = (projectId) => {
+            const project = projectsData[projectId];
+            if (!project) return;
+
+            modalTitle.textContent = project.title;
+            modalDescription.textContent = project.description;
+            modalStatus.textContent = project.status;
+            modalRepo.href = project.repo;
+            modalRepo.textContent = project.repo;
+
+            modalStack.innerHTML = '';
+            project.stack.forEach(tech => {
+                const tag = document.createElement('span');
+                tag.className = 'bg-gray-700 text-gray-300 text-sm font-medium px-3 py-1 rounded-full';
+                tag.textContent = tech;
+                modalStack.appendChild(tag);
+            });
+
+            modal.classList.remove('invisible', 'opacity-0');
+            modalContent.classList.remove('scale-95');
+        };
+
+        const closeModal = () => {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('invisible');
+            }, 300); // Match transition duration
+        };
+
+        learnMoreBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const projectId = btn.dataset.projectId;
+                openModal(projectId);
+            });
+        });
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('invisible')) {
+                closeModal();
+            }
+        });
+
+
+        // Background Animation: Digital Rain
+        const canvas = document.getElementById('bg-animation');
+        const ctx = canvas.getContext('2d');
+
+        let animationInterval;
+
+        function startAnimation() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+            const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const nums = '0123456789';
+            const alphabet = katakana + latin + nums;
+
+            const fontSize = 16;
+            const columns = canvas.width / fontSize;
+
+            const rainDrops = [];
+            for (let x = 0; x < columns; x++) {
+                rainDrops[x] = 1;
+            }
+
+            const draw = () => {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.04)'; /* Slower fade for brighter trails */
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#FFF'; // White text
+                ctx.font = fontSize + 'px monospace';
+
+                // Add a glow effect to make the text appear brighter
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = 'white';
+
+                for (let i = 0; i < rainDrops.length; i++) {
+                    const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                    ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                    if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        rainDrops[i] = 0;
+                    }
+                    rainDrops[i]++;
+                }
+                // Reset the glow effect for the next frame
+                ctx.shadowBlur = 0;
+            };
+            
+            if (animationInterval) clearInterval(animationInterval);
+            animationInterval = setInterval(draw, 30);
         }
-      });
+        
+        startAnimation();
+
+        // resize event
+        window.addEventListener('resize', () => {
+             startAnimation();
+        });
+
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Unobserve after animating
+                }
+            });
+        }, { threshold: 0.1 }); // Trigger when 10% of the element is visible
+
+        const cardsToAnimate = document.querySelectorAll('.animated-card');
+        cardsToAnimate.forEach((card) => observer.observe(card));
+
     </script>
-  </body>
+</body>
 </html>
+
+
+
